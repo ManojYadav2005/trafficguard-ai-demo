@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrafficGuard AI - Live Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class='bx bx-shield-quarter'></i>
+                <span>TrafficGuard<span class="highlight">.ai</span></span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class='bx bx-grid-alt'></i> Overview</a>
+                <a href="#" class="nav-item"><i class='bx bx-video'></i> Live Feeds</a>
+                <a href="#" class="nav-item"><i class='bx bx-error-alt'></i> Violations</a>
+                <a href="#" class="nav-item"><i class='bx bx-car'></i> Vehicles</a>
+                <a href="#" class="nav-item logistics-nav" style="color: #60a5fa;"><i class='bx bx-package'></i> FleetGuard Sync</a>
+                <a href="#" class="nav-item"><i class='bx bx-bar-chart-alt-2'></i> Analytics</a>
+                <a href="#" class="nav-item"><i class='bx bx-cog'></i> Settings</a>
+            </nav>
+            <div class="system-status">
+                <div class="status-indicator online"></div>
+                <div class="status-text">
+                    <h4>System Online</h4>
+                    <p>All Edge Nodes Active</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class='bx bx-search'></i>
+                    <input type="text" placeholder="Search by vehicle plate, location, or violation type...">
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon"><i class='bx bx-bell'></i><span class="badge">3</span></button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=0D8ABC&color=fff" alt="Admin">
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- KPI Cards -->
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-header">
+                        <i class='bx bx-cctv'></i>
+                        <span>Active Cameras</span>
+                    </div>
+                    <div class="kpi-value">1,248</div>
+                    <div class="kpi-trend positive"><i class='bx bx-up-arrow-alt'></i> +12 new nodes</div>
+                </div>
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-header">
+                        <i class='bx bx-car'></i>
+                        <span>Vehicles Processed</span>
+                    </div>
+                    <div class="kpi-value">4.2M</div>
+                    <div class="kpi-trend positive"><i class='bx bx-up-arrow-alt'></i> 18% vs last week</div>
+                </div>
+                <div class="kpi-card glass-panel alert">
+                    <div class="kpi-header">
+                        <i class='bx bx-error'></i>
+                        <span>Violations Detected</span>
+                    </div>
+                    <div class="kpi-value">14,392</div>
+                    <div class="kpi-trend negative"><i class='bx bx-up-arrow-alt'></i> 5% vs last week</div>
+                </div>
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-header">
+                        <i class='bx bx-check-shield'></i>
+                        <span>AI Confidence Avg</span>
+                    </div>
+                    <div class="kpi-value">96.8%</div>
+                    <div class="kpi-trend positive"><i class='bx bx-up-arrow-alt'></i> 1.2% improvement</div>
+                </div>
+
+                <!-- Main Live Feed Map/Video Placeholder -->
+                <div class="live-feed-section glass-panel">
+                    <div class="section-header">
+                        <h3><span class="pulse-dot"></span> Live Intelligence Feed</h3>
+                        <div class="feed-filters">
+                            <span class="filter active">All Cameras</span>
+                            <span class="filter">High-Risk Zones</span>
+                        </div>
+                    </div>
+                    <div class="video-grid">
+                        <div class="video-feed">
+                            <div class="video-overlay">
+                                <span class="loc">Koramangala 80ft Rd</span>
+                                <span class="tag violation">Red Light Violation (98%)</span>
+                            </div>
+                            <div class="bounding-box red" style="top:40%; left:30%; width: 20%; height: 30%;"></div>
+                        </div>
+                        <div class="video-feed">
+                            <div class="video-overlay">
+                                <span class="loc">Indiranagar 100ft Rd</span>
+                                <span class="tag normal">Monitoring...</span>
+                            </div>
+                            <div class="bounding-box green" style="top:50%; left:60%; width: 15%; height: 25%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Violation Trends Chart -->
+                <div class="chart-section glass-panel" style="grid-column: span 3;">
+                    <div class="section-header">
+                        <h3>Violation Analytics</h3>
+                        <select class="dropdown-modern">
+                            <option>Last 7 Days</option>
+                            <option>Last 30 Days</option>
+                        </select>
+                    </div>
+                    <canvas id="violationChart"></canvas>
+                </div>
+
+                <!-- FleetGuard Sync Panel -->
+                <div class="logistics-panel glass-panel" style="grid-column: span 1; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(22, 30, 50, 0.4) 100%); border-color: rgba(59, 130, 246, 0.3);">
+                    <div class="section-header">
+                        <h3 style="color: #60a5fa;"><i class='bx bx-rocket'></i> eKart Routing</h3>
+                        <span class="pulse-dot" style="background: #3b82f6; box-shadow: 0 0 10px #3b82f6;"></span>
+                    </div>
+                    <ul class="log-list" style="margin-top: 20px;">
+                        <li class="log-item" style="border-left: 3px solid var(--danger);">
+                            <div class="log-details">
+                                <h4 style="font-size: 13px;">Zone: Indiranagar 100ft</h4>
+                                <p style="color: var(--danger); font-weight: bold;">Traffic Jam - Illegal Parking</p>
+                            </div>
+                            <div class="log-time" style="position: static; color: #60a5fa; margin-top: 8px;">Action: 4 Vans Rerouted</div>
+                        </li>
+                        <li class="log-item" style="border-left: 3px solid var(--warning);">
+                            <div class="log-details">
+                                <h4 style="font-size: 13px;">Zone: Koramangala 80ft</h4>
+                                <p style="color: var(--warning); font-weight: bold;">Friction - Triple Riding Cluster</p>
+                            </div>
+                            <div class="log-time" style="position: static; color: #60a5fa; margin-top: 8px;">Action: Route Deprioritized</div>
+                        </li>
+                        <li class="log-item" style="border-left: 3px solid var(--success);">
+                            <div class="log-details">
+                                <h4 style="font-size: 13px;">Zone: HSR Layout</h4>
+                                <p style="color: var(--success); font-weight: bold;">Clear Flow</p>
+                            </div>
+                            <div class="log-time" style="position: static; color: #60a5fa; margin-top: 8px;">Action: Optimal Route</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Recent Evidence Log -->
+                <div class="evidence-log glass-panel">
+                    <div class="section-header">
+                        <h3>Recent Violations</h3>
+                        <button class="btn-text">View All <i class='bx bx-right-arrow-alt'></i></button>
+                    </div>
+                    <ul class="log-list">
+                        <li class="log-item">
+                            <div class="log-icon helmet"><i class='bx bx-user-x'></i></div>
+                            <div class="log-details">
+                                <h4>KA-01-AB-1234</h4>
+                                <p>No Helmet • Confidence: 99.1%</p>
+                            </div>
+                            <div class="log-time">Just now</div>
+                            <button class="btn-verify">Review Evidence</button>
+                        </li>
+                        <li class="log-item">
+                            <div class="log-icon red-light"><i class='bx bx-traffic-cone'></i></div>
+                            <div class="log-details">
+                                <h4>KA-53-XY-9876</h4>
+                                <p>Red Light Violation • Confidence: 97.4%</p>
+                            </div>
+                            <div class="log-time">2 mins ago</div>
+                            <button class="btn-verify">Review Evidence</button>
+                        </li>
+                        <li class="log-item">
+                            <div class="log-icon triple"><i class='bx bx-group'></i></div>
+                            <div class="log-details">
+                                <h4>KA-05-MN-4567</h4>
+                                <p>Triple Riding • Confidence: 95.2%</p>
+                            </div>
+                            <div class="log-time">10 mins ago</div>
+                            <button class="btn-verify">Review Evidence</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
